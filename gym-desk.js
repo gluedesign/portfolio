@@ -49,7 +49,7 @@ function start(index,focus=true) {
   attempts = new Set();
   openedOther = false;
   $('arrival').textContent = scene.time + ' 来館';
-  $('opening').textContent = '「' + scene.opening + '」';
+  $('opening').textContent = '「' + scene.opening.replace(/。(?=.)/, '。\n') + '」';
   $('talk').replaceChildren();
   $('questions').hidden = false;
   for (const button of buttons('[data-ask]')) button.disabled = false;
