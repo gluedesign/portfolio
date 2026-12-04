@@ -5,7 +5,7 @@
 /* The product photograph carries the warm palette. Type and controls stay quiet. */
 :root{--ink:#242521;--muted:#5c5b55;--line:#dcdad3;--bg:#faf9f6;--accent:#8c4128;--paper:#f0eee7}
 header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
-.mast{height:58px}.wordmark{font-size:24px;font-weight:700;letter-spacing:-.055em}.sample{color:var(--muted)}
+.mast{height:76px}.brand-logo{display:block;width:auto;height:52px}.wordmark{font-size:24px;font-weight:700;letter-spacing:-.055em}.sample{color:var(--muted)}
 .nav{gap:30px}.nav button{min-height:44px}.nav [aria-current=page]{border-color:var(--ink);color:var(--ink)}
 main{padding-top:28px}.spread{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:clamp(26px,4.8vw,72px)}
 .portrait{height:auto;aspect-ratio:1.16;border-radius:8px}.portrait img{object-position:50% 50%}
@@ -21,4 +21,4 @@ main{padding-top:28px}.spread{grid-template-columns:minmax(0,1.32fr) minmax(0,1f
 #profileNote{margin:10px 0 13px;line-height:1.6;min-height:3.2em;color:var(--muted);font-size:14px}
 .story .primary{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:10px 16px;border-radius:6px}.primary span{font-size:20px;line-height:1}
 .price{font-size:21px;font-weight:600;margin:16px 0 0}.price small{margin-left:4px}.use{margin-top:32px;border-top:1px solid var(--line);border-radius:6px}.use h2,.sectiontitle h2{letter-spacing:-.04em;line-height:1.4}
-@media(max-width:740px){.mast{height:45px}.nav{gap:10px}.spread{grid-template-columns:1fr;gap:19px}.portrait{height:auto;aspect-ratio:1.65}.portrait figcaption{bottom:10px;left:10px}.story h1{font-size:48px;margin:6px 0 12px}.grind-choice{margin-top:15px}.use{margin-top:23px}main{padding-top:15px}}
+@media(max-width:740px){.mast{height:62px}.brand-logo{height:42px}.nav{gap:10px}.spread{grid-template-columns:1fr;gap:19px}.portrait{height:auto;aspect-ratio:1.65}.portrait figcaption{bottom:10px;left:10px}.story h1{font-size:48px;margin:6px 0 12px}.grind-choice{margin-top:15px}.use{margin-top:23px}main{padding-top:15px}}
