@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#192237">
+<title>PACE CLUB｜ジムの受付練習</title>
+<style>
+:root{--ink:#192237;--muted:#585f70;--line:#dcdcd7;--paper:#fbfaf6;--accent:#da552f;--blue:#263b68}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f1f0eb;color:var(--ink);font:16px/1.6 Arial,"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,h2:focus-visible{outline:3px solid #db653a;outline-offset:3px}
+.wrap{max-width:1130px;margin:auto;padding:0 32px}header{background:var(--ink);color:#fff;border-top:4px solid #f07345}
+.mast{display:flex;gap:18px;align-items:center;min-height:75px}.brand{font-weight:800;letter-spacing:-.065em;font-size:29px;line-height:1}.brand i{color:#ff9264;font-style:normal}.mast span{border-left:1px solid #6a7081;padding-left:18px;color:#e5e7ed;font-size:14px}.mast a{margin-left:auto;color:#fff;text-decoration:none;font-size:13px}
+main{padding:32px 0 22px}.page-title{margin:0 0 23px;font-size:clamp(26px,3.2vw,39px);line-height:1.25;letter-spacing:-.05em}
+.layout{display:grid;grid-template-columns:minmax(225px,.77fr) minmax(0,1.5fr);gap:22px;align-items:start}
+.visitor,.desk{border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+.photo{display:block;width:100%;aspect-ratio:1.65;object-fit:cover;object-position:center 46%}.visitor-body{padding:21px 23px 24px}.label{margin:0 0 7px;font-size:13px;font-weight:700;color:var(--muted)}
+blockquote{margin:0 0 18px;line-height:1.7;font-size:clamp(18px,1.7vw,22px);font-weight:650;letter-spacing:-.03em}
+.ask,.back,.next,.again{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:6px;font-size:14px;font-weight:650;padding:8px 14px}
+.ask,.back,.again{border:1px solid #a6a9b0;background:transparent}.ask:hover,.back:hover,.again:hover{background:#ecebe5}.reply{padding:12px 14px;background:#f0ede4;border-left:3px solid #c38352;margin:0}.reply strong{display:block}.foot{margin:23px 0 0;color:#686b70;font-size:12px}
+.steps{display:flex;list-style:none;margin:0;padding:0 24px;background:#f4f3ee;gap:22px;border-bottom:1px solid var(--line)}.steps li{font-size:13px;color:var(--muted);padding:13px 0 10px;border-bottom:3px solid transparent}.steps [aria-current=step]{color:var(--ink);border-color:var(--accent);font-weight:700}
+.work{padding:25px 27px 27px}.work h2{font-size:25px;letter-spacing:-.045em;line-height:1.4;margin:0 0 7px}.desc{font-size:14px;color:var(--muted);margin:0 0 19px}
+.search{width:100%;height:43px;border:1px solid #a8acb4;border-radius:6px;background:#fff;padding:0 12px;margin-bottom:14px}.count{font-size:13px;margin:0 0 5px;color:var(--muted)}
+.member{width:100%;display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;text-align:left;padding:13px 3px;border:0;border-top:1px solid var(--line);background:none}.member:hover{background:#f0efe8}
+.icon{width:39px;height:39px;border-radius:11px;background:#e8e9ed;display:grid;place-items:center;color:#4a556d;font-size:17px;font-weight:700}.member strong{display:block;font-size:17px}.member small{display:block;font-size:12px;color:var(--muted)}.chev{font-size:17px;padding:0 6px;color:#56637b}
+.record{padding:18px 20px;border:1px solid var(--line);border-radius:8px;margin:16px 0;background:#f6f5f0}.record h3{margin:0;font-size:22px}.record dl{margin:11px 0 0}.record dl div{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:7px 0}.record dt{color:var(--muted);font-size:14px}.record dd{font-weight:600;margin:0}.next{background:var(--blue);color:#fff;border:1px solid var(--blue)}.next:hover{background:#16294d}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.notice{background:#fff1da;border-left:3px solid #a76123;font-size:14px;padding:10px 13px;margin:14px 0}.done{border-left:3px solid var(--blue);padding-left:14px;margin:18px 0 24px}.done strong{display:block;font-size:19px}.done p{margin:4px 0}.empty{color:var(--muted);font-size:14px;padding:8px 0}
+@media(max-width:710px){.wrap{padding:0 16px}.mast{min-height:61px;gap:12px}.mast span{padding-left:12px;font-size:12px}.brand{font-size:23px}.mast a{font-size:12px}main{padding-top:21px}.page-title{margin-bottom:15px}.layout{grid-template-columns:1fr;gap:13px}.visitor{display:grid;grid-template-columns:minmax(76px,26%) 1fr}.photo{height:100%;min-height:165px;aspect-ratio:auto;object-position:55% center}.visitor-body{padding:13px 14px}blockquote{font-size:16px;margin-bottom:8px}.label{font-size:12px}.work{padding:18px 15px}.steps{padding:0 15px;gap:15px}.steps li{font-size:12px}.work h2{font-size:22px}.reply{font-size:14px}.ask{font-size:13px}.record{padding:12px}.foot{margin-top:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast"><strong class="brand" lang="en">PACE<i>/</i>CLUB</strong><span>受付トレーニング</span><a href="./index.html">制作例一覧 ↗</a></div></header>
+<main><div class="wrap"><h1 class="page-title">開店前のチェックイン練習</h1>
+<div class="layout">
+<aside class="visitor" aria-label="来館者との会話"><img class="photo" src="gym-reception.webp" alt="ジムのカウンターで受付を待つ来館者"><div class="visitor-body"><p class="label">カウンターの来館者</p><blockquote>「サトウ・ユウキです。チェックインをお願いします」</blockquote>
+<button class="ask" id="ask" type="button">生年月日を伺う</button><div id="conversation" aria-live="polite"></div></div></aside>
+<section class="desk" aria-label="受付端末"><ol class="steps"><li aria-current="step">会員検索</li><li>本人確認</li><li>受付完了</li></ol>
+<div class="work">
+<section id="lookup"><h2 tabindex="-1">会員を選ぶ</h2><p class="desc">来館者のお名前で検索し、会員情報を開いてください。</p>
+<input type="search" class="search" id="query" aria-label="氏名・ふりがな・会員番号で検索" placeholder="氏名・ふりがな・会員番号で検索" autocomplete="off"><p id="count" class="count" role="status"></p><div id="members"></div></section>
+<section id="verify" hidden><h2 tabindex="-1">本人確認</h2><p class="desc">会員情報と、来館者から伺った生年月日を照合してください。</p><div class="record"><h3 id="selectedName"></h3><dl><div><dt>ふりがな</dt><dd id="selectedKana"></dd></div><div><dt>生年月日</dt><dd id="selectedBirth"></dd></div><div><dt>会員番号</dt><dd id="selectedId"></dd></div></dl></div>
+<p class="notice" id="notice" role="status" hidden></p><div class="actions"><button class="back" type="button" id="back">← 会員を選び直す</button><button class="next" type="button" id="checkin">この会員で受付する</button></div></section>
+<section id="complete" hidden><h2 tabindex="-1">チェックイン完了</h2><div class="done"><strong id="checkedName"></strong><p id="feedback"></p></div><button class="again" type="button" id="restart">もう一度練習する</button></section>
+</div></section></div><p class="foot">glue design 制作例　架空の会員情報を使った練習用端末です。</p></div></main>
+<script>
+'use strict';
+const members=[
+ {name:'佐藤 優希',kana:'さとう ゆうき',id:'PC-1042',birth:'1996年3月12日'},
+ {name:'佐藤 祐樹',kana:'さとう ゆうき',id:'PC-1186',birth:'1993年9月18日'},
+ {name:'高橋 美咲',kana:'たかはし みさき',id:'PC-1231',birth:'1998年4月7日'}
+];
+const screens=['lookup','verify','complete'];
+const byId=id=>document.getElementById(id);
+let guest=1,heard=false,selected=null,recovered=false;
+function screen(id,focus=true){
+ screens.forEach((name,index)=>{
+  byId(name).hidden=name!==id;
+  const step=document.querySelectorAll('.steps li')[index];
+  if(name===id)step.setAttribute('aria-current','step');else step.removeAttribute('aria-current');
+ });
+ if(focus)byId(id).querySelector('h2').focus();
+}
+function normalize(value){return value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・-]/g,'')}
+function renderList(){
+ const query=normalize(byId('query').value),list=byId('members');list.replaceChildren();
+ const matches=members.filter(m=>[m.name,m.kana,m.id].some(s=>normalize(s).includes(query)));
+ byId('count').textContent=matches.length+'件の会員';
+ for(const m of matches){
+  const button=document.createElement('button');button.type='button';button.className='member';
+  button.innerHTML='<span class="icon" aria-hidden="true"></span><span><strong></strong><small></small></span><span class="chev" aria-hidden="true">›</span>';
+  button.querySelector('.icon').textContent=m.name[0];button.querySelector('strong').textContent=m.name;
+  button.querySelector('small').textContent=m.kana+'　／　'+m.id;
+  button.onclick=()=>openRecord(m);list.append(button);
+ }
+ if(!matches.length){const message=document.createElement('p');message.className='empty';message.textContent='一致する会員がいません。名字やふりがなの一部で検索してください。';list.append(message)}
+}
+function openRecord(member){
+ selected=member;
+ for(const [id,value] of Object.entries({selectedName:member.name,selectedKana:member.kana,selectedBirth:member.birth,selectedId:member.id}))byId(id).textContent=value;
+ byId('notice').hidden=true;screen('verify');
+}
+function note(text){byId('notice').textContent=text;byId('notice').hidden=false}
+byId('ask').onclick=()=>{
+ heard=true;byId('ask').hidden=true;
+ const answer=document.createElement('p');answer.className='reply';answer.textContent='「'+members[guest].birth+'です」';
+ byId('conversation').replaceChildren(answer);
+ if(!byId('verify').hidden){byId('notice').hidden=true;byId('verify').querySelector('h2').focus()}
+ else byId('query').focus();
+};
+byId('query').oninput=renderList;
+byId('back').onclick=()=>{if(heard&&selected!==members[guest])recovered=true;screen('lookup')};
+byId('checkin').onclick=()=>{
+ if(!heard){note('同じ読みの会員がいます。来館者に生年月日を伺ってから受付してください。');byId('ask').focus();return}
+ if(selected!==members[guest]){note('生年月日が一致しません。受付は保留です。「会員を選び直す」から戻れます。');return}
+ byId('checkedName').textContent=selected.name+' さん';
+ byId('feedback').textContent=recovered?'生年月日の違いに気づき、正しい会員に切り替えて受付できました。':'お名前と生年月日を照合して、正しい会員を受付できました。';
+ screen('complete');
+};
+byId('restart').onclick=()=>{
+ guest=guest===1?0:1;heard=false;selected=null;recovered=false;byId('conversation').replaceChildren();
+ byId('ask').hidden=false;byId('query').value='';renderList();screen('lookup');
+};
+renderList();
+</script></body></html>
