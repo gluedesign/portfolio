@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f4ed">
+<title>継ぎ目｜余白印刷室の引き継ぎ帳</title>
+<meta name="description" content="誰から、どこまで、次は何を。小さな印刷室の仕事を受け取り、次の担当者に渡せる業務引き継ぎアプリ。">
+<link rel="stylesheet" href="tsugime.css"><script src="tsugime.js" defer></script>
+</head>
+<body class="tg-app">
+<header class="tg-bar"><div class="tg-bar-inner">
+<a class="tg-brand" href="tsugime.html" aria-label="継ぎ目 トップ"><i class="tg-mark" aria-hidden="true"></i>継ぎ目<span lang="en">TSUGIME</span></a>
+<button id="person-button" class="tg-person" aria-haspopup="dialog"><span class="tg-avatar" id="avatar"></span><span id="person-name"></span><span aria-hidden="true">⌄</span></button></div></header>
+<main class="tg-shell">
+<div class="tg-heading"><div><div class="tg-location">余白印刷室 <span>/</span> 進行デスク</div><h1>引き継ぎ帳<span class="tg-period">.</span></h1></div><button id="create" class="tg-create"><b aria-hidden="true">＋</b> 書いて渡す</button></div>
+<div class="tg-workspace">
+<div class="tg-maincol"><div class="tg-tabs" role="group" aria-label="手帳の表示"><button data-tab="in" aria-pressed="true">受信箱 <span></span></button><button data-tab="out" aria-pressed="false">送信済み <span></span></button><button data-tab="done" aria-pressed="false">完了 <span></span></button></div>
+<section id="inbox" aria-label="引き継ぎの一覧"></section></div>
+<aside class="tg-side"><h2>印刷室のメンバー</h2><div id="team"></div><button class="tg-text" id="switch">担当を切り替えて試す</button><hr><h2>この引き継ぎ帳について</h2><p>架空の印刷室で使う体験サンプルです。入力した内容は、このブラウザに保存されます。</p><a class="tg-text" href="about-tsugime.html">サンプル紹介</a></aside>
+</div></main>
+<footer class="tg-foot"><a href="samples.html">glue design <span>/</span> 体験サンプル</a><button id="reset">最初の状態に戻す</button></footer>
+<dialog id="sheet" aria-labelledby="sheet-title"><div class="tg-sheet"><button id="close" class="tg-close" aria-label="閉じる">×</button><div id="sheet-body"></div></div></dialog>
+<div id="notice" class="tg-notice" role="status" aria-live="polite"></div>
+<noscript>引き継ぎ帳を体験するにはJavaScriptを有効にしてください。</noscript>
+</body></html>
