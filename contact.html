@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="stylesheet" href="studio-info.css">
+  <link rel="stylesheet" href="contact.css">
+  <title>制作のご相談｜glue design</title>
+</head>
+<body class="studio-info">
+<header class="info-bar"><div>
+  <a href="index.html"><img src="forma-mini/glue-design-logo.svg" alt="glue design トップへ"></a>
+  <nav class="business-nav" aria-label="サイト案内"><a href="samples.html">アプリの解説</a><a href="guide.html">料金・納品</a><a href="about.html">About</a></nav>
+</div></header>
+<main class="contact-page">
+  <h1>制作のご相談</h1>
+  <p class="contact-lead">お店や職場で「ここでいつも手が止まる」という場面を、一つ教えてください。</p>
+  <form action="https://formsubmit.co/gluedesignstudio@gmail.com" method="post" accept-charset="UTF-8">
+    <input type="hidden" name="_subject" value="【glue design】サイトからの制作相談">
+    <input type="hidden" name="_next" value="https://gluedesign.github.io/portfolio/contact-thanks.html">
+    <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+    <label for="message">相談したいこと</label>
+    <textarea id="message" name="相談内容" rows="5" required maxlength="5000" placeholder="例：スタジオを初めて使う方から、照明の片付け方をよく聞かれます。"></textarea>
+    <label for="email">返信先のメールアドレス</label>
+    <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
+    <div id="sample-context" hidden>
+      <label for="sample">参考にしたアプリ</label>
+      <select id="sample" name="参考にしたアプリ" disabled>
+        <option value="">指定しない</option><option>ARIKA</option><option>TAKE TWO</option><option>PASS NOTE</option><option>手ざわり</option>
+      </select>
+    </div>
+    <p class="delivery">ご記入の内容は、FormSubmitを通じてglue designに届きます。お返事はメールでお送りします。</p>
+    <button type="submit">相談を送る</button>
+  </form>
+  <a class="contact-back" href="guide.html">料金と納品内容を確認する</a>
+</main>
+<script>
+const samples = new Map([['arika','ARIKA'], ['take-two','TAKE TWO'], ['pass-note','PASS NOTE'], ['tezawari','手ざわり']]);
+const sample = samples.get(new URLSearchParams(location.search).get('sample'));
+if (sample) {
+  const field = document.getElementById('sample');
+  field.value = sample;
+  field.disabled = false;
+  document.getElementById('sample-context').hidden = false;
+}
+</script>
+</body>
+</html>

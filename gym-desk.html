@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="studio.css?v=1"></head>
 <body class="club-page"><header class="studio-bar"><div class="studio-inner"><a href="./index.html"><img class="studio-logo" src="forma-mini/glue-design-logo.svg" alt="glue design 体験サンプル一覧"></a><strong class="app-name" style="font-size:1.1rem;white-space:nowrap">TAKE TWO</strong><a class="studio-current" href="about-pace.html">アプリの解説</a></div></header>
 <main class="wrap">
-<div class="club-mast"><div class="club-brand" lang="en">PACE<span>/</span>CLUB</div><nav class="tabs" aria-label="表示内容" role="tablist"><button role="tab" id="trainingTab" aria-selected="true" aria-controls="training">受付を練習する</button><button role="tab" id="customTab" aria-selected="false" aria-controls="custom" tabindex="-1">自店で使うには</button></nav></div>
-<section role="tabpanel" id="training" aria-labelledby="trainingTab">
+<div class="club-mast"><div class="club-brand" lang="en">PACE<span>/</span>CLUB</div></div>
+<section id="training" aria-label="受付練習">
 <div class="scene-banner"><img class="scene-image" src="club-morning.webp" alt="朝のジムのカウンターで来館者を迎える受付スタッフ" fetchpriority="high"><div class="headline"><h1>開店前の受付練習</h1><label class="scene-label">練習する場面<select id="scene"><option value="0">開店直後の来館</option><option value="1">受付状況の問い合わせ</option><option value="2">久しぶりの来館</option></select></label></div>
 
 
@@ -19,7 +19,7 @@
 
 <fieldset id="questions"><legend>声をかける</legend>
 <button data-ask="name">お名前を伺う</button><button data-ask="birth">生年月日を伺う</button><button data-ask="card">会員証を拝見する</button>
-</fieldset><div class="talk" id="talk" aria-live="polite"></div><button id="resume" class="mobile-link" hidden>受付端末に戻る</button></div></aside>
+</fieldset><div class="talk" id="talk" aria-live="polite"></div><button id="resume" class="mobile-link" hidden>会話を終えて端末へ</button></div></aside>
 <section class="terminal" aria-label="練習用の受付端末">
 <div class="devicebar"><strong>受付端末</strong><span>PACE / CLUB</span></div>
 <section id="lookup" class="surface">
@@ -33,14 +33,6 @@
 <section id="review" class="surface" hidden><p class="eyebrow">対応の振り返り</p><h2 tabindex="-1" id="outcome"></h2><p id="reflection"></p><dl class="fields" id="reviewFields"></dl><div class="end-actions"><button class="primary" id="next">次の場面へ</button><button id="retry">同じ場面をもう一度</button></div></section>
 <details class="guide"><summary>受付の手引き</summary><p>PACE CLUBでは、お名前と生年月日、または会員証の番号で本人を確認します。利用中の会員は当日の初回来館時に入館を登録します。当日の受付時刻があれば、その時刻をお伝えします。休会中の来館は担当者へ引き継いでください。</p></details>
 </section></div></section>
-<section role="tabpanel" id="custom" aria-labelledby="customTab" hidden>
-<div class="brief-title"><h2>自店の受付を、練習の場に。</h2></div>
-<div class="custom-layout"><div class="custom-intro"><img src="gym-reception.webp" alt=""><h3>最初の題材は、<br>新人が手を止める場面。</h3><p>たとえば「休会中のお客様が来た」。普段の画面と、そのとき先輩が何を見て判断するかが分かれば、店舗の流れに沿った練習を作れます。</p></div>
-<div class="materials"><p class="eyebrow">制作時にお借りする資料と活用例</p>
-<article><h3>端末の画面写真</h3><p>会員検索、会員詳細、受付完了の3枚から、ボタンの位置や表示名を合わせます。新人が実機の前でも同じ場所を押す練習ができます。</p></article>
-<article><h3>店舗の受付ルール</h3><p>「会員証を忘れたら何を確認するか」「誰に引き継ぐか」。手順書や箇条書きから、その店で受付を進めてよい条件と、立ち止まる条件を組み込めます。</p></article>
-<article><h3>現場で実際にあったやり取り</h3><p>先輩がフォローした事例が一つあれば、お客様の最初の一言、聞き返したときの返答、対応後の振り返りまで、一続きの練習にできます。</p></article>
-<p class="material-note">写真の氏名・会員番号は伏せてご用意ください。練習には架空の会員情報を使えます。</p></div></div></section>
 </main><footer class="studio-foot"><img src="forma-mini/glue-design-logo.svg" alt="glue design"><span>架空のジムを題材にした研修サンプル</span></footer>
-<script src="gym-desk.js?v=3"></script>
+<script src="gym-desk.js?v=4"></script>
 </body></html>

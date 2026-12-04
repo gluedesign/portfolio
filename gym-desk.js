@@ -17,25 +17,6 @@ const $ = id => document.getElementById(id);
 const buttons = selector => Array.from(document.querySelectorAll(selector));
 const visits = [0,0,0];
 let sceneIndex, guest, selected, asked, attempts, openedOther;
-const tabList = [$('trainingTab'), $('customTab')];
-function setTab(tab) {
-  for (const button of tabList) {
-    const active = button === tab;
-    button.setAttribute('aria-selected', String(active));
-    button.tabIndex = active ? 0 : -1;
-    $(button.getAttribute('aria-controls')).hidden = !active;
-  }
-}
-for (const tab of tabList) {
-  tab.onclick = () => setTab(tab);
-  tab.onkeydown = event => {
-    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
-    event.preventDefault();
-    const next = event.key === 'Home' ? tabList[0] : event.key === 'End' ? tabList[1] : tabList.find(item => item !== tab);
-    setTab(next);
-    next.focus();
-  };
-}
 function showScreen(id,focus=true) {
   for (const key of ['lookup','record','review']) $(key).hidden = key !== id;
   if (focus) $(id).querySelector('h2').focus();
@@ -59,8 +40,8 @@ function start(index,focus=true) {
   document.querySelector('.guide').open = false;
   renderMembers();
   showScreen('lookup',false);
-  resume.hidden = true;
-  if (focus) opening.focus();
+  $('resume').hidden = true;
+  if (focus) $('opening').focus();
 }
 function normalize(value) {
   return value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・-]/g,'');
@@ -97,7 +78,7 @@ function ask(button) {
   entry.append(question,response);
   $('talk').append(entry);
   button.disabled = true;
-  resume.hidden = false;
+  $('resume').hidden = false;
   $('notice').hidden = true;
 }
 function statusOf(person) {
@@ -183,6 +164,7 @@ $('speak').onclick = () => {
 };
 $('resume').onclick = () => {
   const screen = $('lookup').hidden ? 'record' : 'lookup';
-  $(screen).querySelector('h2').focus();
+  if (screen === 'lookup') $('query').focus();
+  else $('personName').focus();
 };
 start(0,false);

@@ -1,0 +1,14 @@
+.contact-page{width:min(90%,40rem);margin:0 auto;padding:clamp(2rem,6vw,5rem) 0 4rem}
+.contact-page h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.05em;line-height:1.35;margin:0 0 .7rem}
+.contact-lead{margin:0 0 2rem}
+.contact-page form{border-top:1px solid #cccfc4;padding-top:1.4rem}
+.contact-page label{font-weight:650;display:block;margin:0 0 .4rem}
+.contact-page textarea,.contact-page input:not([hidden]),.contact-page select{display:block;width:100%;border:1px solid #8e978c;border-radius:6px;font:inherit;color:#252921;background:#fff;padding:.65rem .8rem;margin:0 0 1.25rem}
+.contact-page textarea{resize:vertical;min-height:8.5rem}
+.contact-page textarea::placeholder{color:#64695f}
+.contact-page :is(input,textarea,select,button):focus-visible{outline:3px solid #1c6b78;outline-offset:3px}
+.contact-page .delivery{margin:1.2rem 0 .9rem;color:#51574f;font-size:.88rem;line-height:1.65}
+.contact-page button{border:0;border-radius:6px;padding:.75rem 1.7rem;min-height:48px;font:inherit;font-weight:650;background:#254338;color:#fff;cursor:pointer}
+.contact-page button:hover{background:#345649}
+.contact-back{margin-top:1.5rem;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:540px){.contact-page button{width:100%}}

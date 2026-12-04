@@ -69,7 +69,7 @@ function openSheet(markup){
   const heading=$('sheet-title');heading.tabIndex=-1;heading.focus({preventScroll:true});
 }
 function closeSheet(){if($('sheet').open)$('sheet').close();}
-function options(){return Object.keys(people).filter(id=>id!==actor).map(id=>'<option value="'+id+'">'+personName(id)+'（'+people[id][1]+'）</option>').join('');}
+function options(){return '<option value="" disabled selected>担当者を選ぶ</option>'+Object.keys(people).filter(id=>id!==actor).map(id=>'<option value="'+id+'">'+personName(id)+'（'+people[id][1]+'）</option>').join('');}
 function detail(id){
   const j=jobs.find(x=>x.id===id);if(!j){closeSheet();return;}
   let commands='';
@@ -81,7 +81,7 @@ function detail(id){
 }
 function compose(id=null){
   draftId=id;const original=jobs.find(j=>j.id===id);
-  openSheet('<div class="tg-location">差出人 · '+personName(actor)+'</div><h2 id="sheet-title">'+(original?'次の人に渡す':'引き継ぎを書く')+'</h2><form id="handoff-form"><label>件名<input name="title" required maxlength="60" placeholder="例：展示ポスターの色校正" value="'+escapeText(original?.title||'')+'"></label><label>次にすること<input name="next" required maxlength="120" placeholder="例：青の濃さを2案から選ぶ"></label><label>ここまでの経緯 <small>（任意）</small><textarea name="note" maxlength="800" placeholder="済んだことや、資料の置き場所など"></textarea></label><label>渡す相手<select name="to">'+options()+'</select></label><label>期限 <small>（任意）</small><input name="due" type="datetime-local"></label><div class="tg-actions"><button class="tg-primary" type="submit">この内容で渡す</button></div></form>');
+  openSheet('<div class="tg-location">差出人 · '+personName(actor)+'</div><h2 id="sheet-title">'+(original?'次の人に渡す':'引き継ぎを書く')+'</h2><form id="handoff-form"><label>件名<input name="title" required maxlength="60" placeholder="例：展示ポスターの色校正" value="'+escapeText(original?.title||'')+'"></label><label>次にすること<input name="next" required maxlength="120" placeholder="例：青の濃さを2案から選ぶ"></label><label>ここまでの経緯 <small>（任意）</small><textarea name="note" maxlength="800" placeholder="済んだことや、資料の置き場所など">'+escapeText(original?.note||'')+'</textarea></label><label>渡す相手<select name="to" required>'+options()+'</select></label><label>期限 <small>（任意）</small><input name="due" type="datetime-local"></label><div class="tg-actions"><button class="tg-primary" type="submit">この内容で渡す</button></div></form>');
 }
 function choose(){
   openSheet('<h2 id="sheet-title">担当を切り替える</h2><p class="tg-helper">選んだ人の受信箱を開きます。</p>'+Object.entries(people).map(([id,[name,role]])=>'<button class="tg-person-choice" data-person="'+id+'"><span class="tg-avatar">'+name[0]+'</span>'+name+'<small>'+role+(id===actor?' · 選択中':'')+'</small></button>').join(''));
