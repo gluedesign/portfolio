@@ -14,99 +14,106 @@
 .sheet{position:relative;background:#fffdf6;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,4vw,28px);box-shadow:0 4px 0 #dedfce66}.sheet h2,.extras h2{font-size:16px;letter-spacing:-.025em}.rows{list-style:none;margin:8px 0 0;padding:0}.row{display:flex;align-items:center;gap:12px;min-height:70px;border-top:1px dashed var(--line);padding:10px 0}.row:first-child{border:0}.item{flex:1;min-width:0}.item strong{display:block;font-size:18px;overflow-wrap:anywhere}.item small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.qty{font-size:16px;white-space:nowrap;color:var(--orange)}.pill,.add,.past{border:0;border-radius:12px;font-weight:700}.pill,.add{background:var(--ink);color:white;padding:7px 15px;white-space:nowrap}.pill[aria-pressed=true]{background:#e8ecdf;color:var(--ink);font-size:13px}.picked strong{text-decoration:line-through;color:var(--muted)}.extras{margin:25px 0}.form{display:flex;gap:8px;margin-top:9px}.form input{flex:1;min-width:0;border:1px solid #afb9aa;border-radius:10px;background:#fffdf6;min-height:46px;padding:8px 12px}.add{border-radius:10px}.recents{margin-top:12px}.recents p{font-size:13px;color:var(--muted)}.past{background:#e6eadd;margin:4px 6px 0 0;padding:5px 11px;font-size:14px;max-width:100%;overflow-wrap:anywhere}.switch-link,.reset{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px}.switch-link{padding:8px 0;font-weight:650}.foot{border-top:1px solid var(--line);padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.reset{font-size:12px;flex:none}.live{min-height:1.5em;font-size:14px;color:var(--orange);margin-top:5px}.empty{color:var(--muted);font-size:14px;padding:12px 0}
 @media(max-width:400px){.bag-wrap{width:65px;margin-right:4px}.row{gap:8px}.pill{padding-inline:12px}.intro{min-height:144px}}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}
-.actors{margin-top:16px}.actors>p{font-size:13px;color:var(--muted);margin-bottom:6px}.tabs{margin:0;width:100%;max-width:460px;display:grid;grid-template-columns:repeat(3,1fr);border-radius:15px;gap:3px}.tabs button{border-radius:12px;min-height:50px;line-height:1.3}.tabs button small{display:block;font-size:11px;font-weight:500}.switch-link{display:block}.swap-group{margin-bottom:14px}.swap-group button+button{font-weight:500}
-</style>
-</head>
+.shell{max-width:600px}.intro{min-height:150px}.intro h1{font-size:clamp(31px,7vw,46px);line-height:1.25}.intro small,.item small{letter-spacing:.02em}.sheet{padding-block:18px}.sheet h2,.extras h2{font-size:14px;color:var(--muted)}.sheet .rows{margin-top:0}.row{flex-wrap:wrap}.undo,.reply{border:0;background:transparent;padding:5px 0;font-size:13px;text-decoration:underline;text-underline-offset:3px}.undo{color:var(--muted)}.reply{flex-basis:100%;text-align:left;color:var(--ink);border-top:1px dotted var(--line)}.extras{margin:20px 0}.receipt{margin:20px 0;background:#eaf0e3;box-shadow:none}.receipt .row{min-height:54px}.receipt .item strong{font-size:16px}.receipt .pill{background:transparent;color:var(--ink);border:1px solid #aab7a5;font-size:13px}.live:empty{display:none}.foot{margin-top:20px}
+</style></head>
 <body><main class="shell">
-<header class="top"><a class="brand" href="./index.html">glue design</a><span class="sample">体験サンプル</span></header>
-<div class="actors"><p id="actor-label">誰の画面を試す？</p><nav class="tabs" aria-labelledby="actor-label"><button type="button" data-role="ask" aria-pressed="true">あなた<small>頼む人</small></button><button type="button" data-role="haru" aria-pressed="false">ハル<small>頼む人</small></button><button type="button" data-role="buy" aria-pressed="false">ユイ<small>買う人</small></button></nav></div>
-<div class="intro"><div><small id="by"></small><h1 id="title">なんかいる？</h1><p id="hint"></p></div><div class="bag-wrap" aria-hidden="true"><div class="bag" id="bag"><b id="bagNum"></b></div></div></div>
-<section class="sheet"><h2 id="listTitle"></h2><ul class="rows" id="rows"></ul></section>
-<section class="extras" id="extras"><h2><label for="custom">ほかに頼むもの</label></h2><form class="form" id="form"><input id="custom" autocomplete="off" maxlength="60" required placeholder="例　アイス、さっぱりしたやつ"><button class="add">頼む</button></form><div class="recents" id="recents" hidden><p>前に頼んだもの</p><div id="past"></div></div></section>
-<p class="live" id="feedback" role="status"></p><div class="swap-group"><button type="button" class="switch-link" id="peer"></button><button type="button" class="switch-link" id="swap"></button></div>
-<footer class="foot"><span>1台のスマホで3人の画面を試せます。</span><button type="button" id="reset" class="reset">もう一度試す</button></footer>
+<header class="top"><a class="brand" href="./index.html">glue design</a><span class="sample">なんかいる？｜体験版</span></header>
+<div class="intro"><div><small>ユイからあなたへ</small><h1>コンビニ寄るけど、<br>なんかいる？</h1></div><div class="bag-wrap" aria-hidden="true"><div class="bag" id="bag"><b id="bagNum"></b></div></div></div>
+<section class="sheet"><h2>みんなのお願い</h2><ul class="rows" id="rows"></ul></section>
+<section class="extras"><h2><label for="custom">ほかに何か頼む？</label></h2><form class="form" id="form"><input id="custom" autocomplete="off" maxlength="60" required placeholder="例：プリン"><button class="add">頼む</button></form><div class="recents" id="recents" hidden><p>前に頼んだもの</p><div id="past"></div></div></section>
+<p class="live" id="feedback" role="status"></p>
+<section class="sheet receipt" id="receipt" hidden><h2>ユイの買い物メモ</h2><ul class="rows" id="shopping"></ul></section>
+<footer class="foot"><span>このスマホの中で試せる見本です。</span><button type="button" id="reset" class="reset">もう一度試す</button></footer>
 <noscript>体験にはJavaScriptを有効にしてください。</noscript></main>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
 const key = 'glue.nankairu.demo.v1';
 const seed = () => ({rows:[{name:'無糖ラテ',other:true,mine:false,picked:false}],past:[]});
-let data = seed(), role = 'ask';
+let data = seed();
 try {
   const saved = JSON.parse(localStorage.getItem(key));
   if (Array.isArray(saved?.rows) && Array.isArray(saved.past) && saved.rows.every(r=>typeof r?.name==='string' && (r.other||r.mine)) && saved.past.every(n=>typeof n==='string')) data=saved;
 } catch {}
 function persist(){try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
-function label(button){return button.closest('li')?.dataset.name}
-function requesterKey(){return role==='haru'?'other':'mine'}
-function requesterName(){return role==='haru'?'ハル':'あなた'}
-function changeRole(next){
-  role=next;
-  $('custom').value='';
-  $('feedback').textContent='';
+let showReceipt=data.rows.some(row=>row.mine||row.picked);
+function button(label,style,action){
+  const b=el('button',style,label);
+  b.type='button';
+  b.onclick=action;
+  return b;
+}
+function update(message){
+  persist();
+  showReceipt=true;
   render();
-  document.querySelector('[data-role="'+role+'"]').focus();
+  $('feedback').textContent=message;
+  const bag=$('bag');bag.classList.remove('pop');void bag.offsetWidth;bag.classList.add('pop');
+}
+function order(name,person='mine'){
+  name=name.trim();
+  if(!name){$('custom').focus();return}
+  let row=data.rows.find(r=>r.name===name);
+  if(row?.picked||row?.[person]){
+    $('feedback').textContent=row.picked?'もうカゴに入っています。':'あなたの分はもう頼んでいます。';
+    return;
+  }
+  if(!row){row={name,other:false,mine:false,picked:false};data.rows.push(row)}
+  row[person]=true;
+  if(person==='mine'){
+    data.past=[name,...data.past.filter(n=>n!==name)].slice(0,8);
+    $('custom').value='';
+  }
+  update((person==='mine'?'あなた':'ハル')+'の分がユイのメモに入りました。');
+}
+function cancel(row,person){
+  row[person]=false;
+  if(!row.mine&&!row.other)data.rows=data.rows.filter(r=>r!==row);
+  update((person==='mine'?'あなた':'ハル')+'の分を取り消しました。');
 }
 function render(){
-  const buying=role==='buy';
-  document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.role===role)));
-  $('by').textContent=buying?'買う人 · ユイの画面':'頼む人 · '+requesterName()+'の画面';
-  $('title').textContent=buying?'買い物メモ':'なんかいる？';
-  $('hint').textContent=buying?'ハルとあなたに頼まれたもの。カゴに入れたらチェック。':'ユイ「コンビニ行くけど、なにか買ってこようか」';
-  $('listTitle').textContent=buying?'今日買うもの':'ユイに頼んだもの';
-  $('bagNum').textContent=data.rows.reduce((n,r)=>n+Number(r.other)+Number(r.mine),0);
-  $('swap').textContent=buying?'あなたの画面に戻る →':'ユイの買い物メモを見る →';
-  $('peer').hidden=buying;
-  $('peer').textContent=role==='haru'?'あなたの画面で試す →':'ハルの画面で試す →';
-  $('extras').hidden=buying;
-  const rows=$('rows');rows.replaceChildren();
+  const asks=$('rows'), shopping=$('shopping');
+  asks.replaceChildren();shopping.replaceChildren();
+  $('receipt').hidden=!showReceipt;
+  let total=0;
   for(const r of data.rows){
-    const li=el('li','row'+(buying&&r.picked?' picked':''));li.dataset.name=r.name;
-    const item=el('div','item');const title=el('strong','',r.name);
-    title.append(el('span','qty',' × '+(Number(r.other)+Number(r.mine))));
-    item.append(title,el('small','',[r.other?'ハル':'',r.mine?'あなた':''].filter(Boolean).join('・')));
-    const btn=el('button','pill',buying?(r.picked?'✓ 入れた':'カゴに入れた'):(r[requesterKey()]?'取り消す':'私も'));
-    btn.type='button';btn.disabled=!buying&&r.picked;btn.setAttribute('aria-pressed',String(buying?r.picked:r[requesterKey()]));
-    if(btn.disabled)btn.textContent='カゴに入ったよ';
-    li.append(item,btn);rows.append(li);
+    const count=Number(r.mine)+Number(r.other);
+    total+=count;
+    const who=r.mine&&r.other?'ハルとあなた':r.mine?'あなた':'ハル';
+    const li=el('li','row'),item=el('div','item');
+    item.append(el('small','',who+'のお願い'),el('strong','',count>1?r.name+' × '+count:r.name));
+    li.append(item);
+    if(r.picked)li.append(el('small','qty','カゴに入ったよ'));
+    else if(r.mine)li.append(button('自分の分を取り消す','undo',()=>cancel(r,'mine')));
+    else li.append(button('私も頼む','pill',()=>order(r.name)));
+    if(r.mine&&!r.picked){
+      li.append(r.other
+        ?button('ハルの分を取り消す（体験）','reply',()=>cancel(r,'other'))
+        :button('ハルの「私も」を試す','reply',()=>order(r.name,'other')));
+    }
+    asks.append(li);
+    const memo=el('li','row'+(r.picked?' picked':'')),line=el('div','item');
+    line.append(el('strong','',r.name+' × '+count),el('small','',who+'の分'));
+    const tick=button(r.picked?'✓ 入れた':'カゴに入れた','pill',()=>{
+      r.picked=!r.picked;
+      update(r.picked?r.name+'をカゴに入れました。':r.name+'を買い物メモに戻しました。');
+    });
+    tick.setAttribute('aria-pressed',String(r.picked));memo.append(line,tick);shopping.append(memo);
   }
-  if(!data.rows.length)rows.append(el('li','empty',buying?'まだ頼まれたものはありません。':'まだ誰も頼んでいません。下に品名を入れてみて。'));
-  const past=data.past.filter(n=>!data.rows.some(r=>r.name===n));
-  $('recents').hidden=!past.length;
-  $('past').replaceChildren(...past.map(n=>{const b=el('button','past',n);b.type='button';return b}));
-}
-function finish(text,animate){
-  persist();render();$('feedback').textContent=text;
-  if(animate){const bag=$('bag');bag.classList.remove('pop');void bag.offsetWidth;bag.classList.add('pop')}
-}
-function order(name){
-  name=name.trim();if(!name){$('custom').focus();return}
-  let r=data.rows.find(v=>v.name===name);
-  const person=requesterKey();
-  if(r?.picked||r?.[person]){$('feedback').textContent=r.picked?'もうカゴに入っています。':'すでに頼んでいます。';return}
-  if(!r){
-    r={name,other:false,mine:false,picked:false};
-    data.rows.push(r);
+  if(!data.rows.length){
+    asks.append(el('li','empty','最初のお願いを書いてみて。'));
+    shopping.append(el('li','empty','まだ頼まれたものはありません。'));
   }
-  r[person]=true;
-  data.past=[name,...data.past.filter(n=>n!==name)].slice(0,8);$('custom').value='';
-  finish(requesterName()+'の分をユイのメモに追加しました。',true);
+  $('bagNum').textContent=total;
+  const recent=data.past.filter(name=>!data.rows.some(r=>r.name===name));
+  $('recents').hidden=!recent.length;
+  $('past').replaceChildren(...recent.map(name=>button(name,'past',()=>order(name))));
 }
-$('rows').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const r=data.rows.find(v=>v.name===label(b));if(!r)return;
-  if(role==='buy'){r.picked=!r.picked;finish(r.picked?r.name+'をカゴに入れました。':'買うものに戻しました。',false)}
-  else if(!r[requesterKey()]){order(r.name)}
-  else{r[requesterKey()]=false;if(!r.mine&&!r.other)data.rows=data.rows.filter(v=>v!==r);finish(requesterName()+'の分を取り消しました。',false)}
-  const next=Array.from($('rows').children).find(li=>li.dataset.name===r.name)?.querySelector('button');
-  (next||$('custom')).focus({preventScroll:true});
-};
-document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-role]');if(b)changeRole(b.dataset.role)};
-$('peer').onclick=()=>changeRole(role==='haru'?'ask':'haru');
-$('swap').onclick=()=>changeRole(role==='buy'?'ask':'buy');
 $('form').onsubmit=e=>{e.preventDefault();order($('custom').value)};
-$('past').onclick=e=>{const b=e.target.closest('button');if(b){order(b.textContent);$('custom').focus({preventScroll:true})}};
-$('reset').onclick=()=>{const past=data.past;data=seed();data.past=past;persist();changeRole('ask');$('feedback').textContent='新しい買い出しを始めました。';document.querySelector('[data-role="ask"]').focus()};
+$('reset').onclick=()=>{
+  const past=data.past;data=seed();data.past=past;showReceipt=false;
+  $('custom').value='';$('feedback').textContent='';persist();render();window.scrollTo(0,0);
+};
 render();
 </script></body></html>
