@@ -36,6 +36,18 @@ function board() {
   $('perspective').textContent = role==='couple'?'おふたりの希望と、決まった内容を見返せます。':'おふたりの回答を確認して、次の手配に進めます。';
   $('progress').textContent = (1+Number(state.photo.stage==='done')+Number(state.flower.stage==='done'))+' / 3 件確定';
   const ids=Object.keys(titles).sort((a,b)=>Number(info(b)[2])-Number(info(a)[2]));
+  const next = ids.find(id => info(id)[2]);
+  const lead = $('next-topic');
+  if (lead) {
+    lead.hidden = !next;
+    if (next) {
+      const label = next === 'photo'
+        ? (role === 'couple' ? '撮影の2つのプランを比べる' : '撮影の正式手配を確認する')
+        : (role === 'couple' ? '装花の見積もりを見る' : (state.flower.stage === 'quote' ? '装花の見積もりを共有する' : '装花の正式手配を確認する'));
+      lead.textContent = label + ' →';
+      lead.onclick = () => openSheet(next, lead);
+    }
+  }
   $('topics').innerHTML=ids.map(id=>{
     const [tag,sub,due]=info(id);
     return '<button class="topic '+(due?'due':'')+'" data-topic="'+id+'"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+drawings[id]+'</svg></span><span><b>'+titles[id]+'</b><span class="meta">'+sub+'</span></span><span class="status">'+tag+'</span><span class="chev" aria-hidden="true"></span></button>';

@@ -6,7 +6,14 @@
 <meta name="theme-color" content="#18242b">
 <title>TAKE TWO｜体験例 · 会員制ジム「PACE CLUB」</title>
 <link rel="stylesheet" href="gym-desk.css?v=3">
-<link rel="stylesheet" href="studio.css?v=1"></head>
+<link rel="stylesheet" href="studio.css?v=1"><style>
+#questions legend{font-size:clamp(17px,1.6vw,23px);margin-bottom:12px}
+#questions button:not(:disabled){padding:10px 14px;background:#304b3b;color:#fff;border:1px solid #304b3b;border-radius:6px}
+#questions button:not(:disabled):hover{background:#213b2d}
+#questions button:after{content:none}
+#questions button{margin:0 0 5px}
+@media(max-width:720px){#questions{gap:5px}#questions button:not(:disabled){min-height:44px}#questions legend{width:100%}}
+</style></head>
 <body class="club-page"><header class="studio-bar"><div class="studio-inner"><a href="./index.html"><img class="studio-logo" src="forma-mini/glue-design-logo.svg" alt="glue design 体験サンプル一覧"></a><strong class="app-name" style="font-size:1.1rem;white-space:nowrap">TAKE TWO</strong><a class="studio-current" href="about-pace.html">アプリの解説</a></div></header>
 <main class="wrap">
 <div class="club-mast"><div class="club-brand" lang="en">PACE<span>/</span>CLUB</div></div>
@@ -17,7 +24,7 @@
 <div class="visitor-caption"><div class="visitor-label"><span>来館者</span><span id="arrival"></span></div><blockquote id="opening" tabindex="-1"></blockquote></div></div>
 <div class="workspace"><aside class="visitor" aria-label="来館者との会話"><div class="dialogue">
 
-<fieldset id="questions"><legend>声をかける</legend>
+<fieldset id="questions"><legend>あなたは受付担当です。何と声をかけますか？</legend>
 <button data-ask="name">お名前を伺う</button><button data-ask="birth">生年月日を伺う</button><button data-ask="card">会員証を拝見する</button>
 </fieldset><div class="talk" id="talk" aria-live="polite"></div><button id="resume" class="mobile-link" hidden>会話を終えて端末へ</button></div></aside>
 <section class="terminal" aria-label="練習用の受付端末">

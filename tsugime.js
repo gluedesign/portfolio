@@ -52,6 +52,14 @@ function render(){
   document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.tab===tab));b.querySelector('span').textContent=list(b.dataset.tab).length;});
   $('team').innerHTML=Object.entries(people).map(([id,[name,role]])=>'<div class="tg-member"><span class="tg-avatar">'+name[0]+'</span>'+name+'<small>'+role+(id===actor?' · あなた':'')+'</small></div>').join('');
   const rows=list(tab), first=rows[0];
+  const firstButton = $('first-handoff');
+  if (firstButton) {
+    firstButton.hidden = tab !== 'in' || !first;
+    if (first && tab === 'in') {
+      firstButton.textContent = personName(first.from) + 'さんからの引き継ぎを読む →';
+      firstButton.onclick = () => detail(first.id);
+    }
+  }
   if(!first){
     const copy={in:['受信箱は空です','ほかの担当から届いた引き継ぎがここに並びます。'],out:['送信済みの引き継ぎはありません','「書いて渡す」から次の担当者に仕事を渡せます。'],done:['完了した引き継ぎはありません','対応が終わった仕事は、ここで経緯を読み返せます。']}[tab];
     $('inbox').innerHTML='<div class="tg-empty"><h2>'+copy[0]+'</h2><p>'+copy[1]+'</p></div>';return;

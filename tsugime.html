@@ -4,14 +4,17 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f4ed">
 <title>PASS NOTE｜余白印刷室の引き継ぎ帳</title>
 <meta name="description" content="誰から、どこまで、次は何を。小さな印刷室の仕事を受け取り、次の担当者に渡せる業務引き継ぎアプリ。">
-<link rel="stylesheet" href="tsugime.css"><script src="tsugime.js?v=2" defer></script>
-</head>
+<link rel="stylesheet" href="tsugime.css"><script src="tsugime.js?v=entry1" defer></script>
+<style>
+.tg-app .tg-heading:has(.tg-first:not([hidden])) .tg-create{color:var(--blue);background:transparent}
+.tg-first{margin-top:12px}.tg-first[hidden]{display:none}
+</style></head>
 <body class="tg-app">
 <header class="tg-bar"><div class="tg-bar-inner">
 <a class="tg-brand" href="tsugime.html" aria-label="PASS NOTE トップ"><i class="tg-mark" aria-hidden="true"></i>PASS NOTE</a>
 <button id="person-button" class="tg-person" aria-haspopup="dialog"><span class="tg-avatar" id="avatar"></span><span id="person-name"></span><span aria-hidden="true">⌄</span></button></div></header>
 <main class="tg-shell">
-<div class="tg-heading"><div><div class="tg-location">余白印刷室 <span>/</span> 進行デスク</div><h1>引き継ぎ帳<span class="tg-period">.</span></h1></div><button id="create" class="tg-create"><b aria-hidden="true">＋</b> 書いて渡す</button></div>
+<div class="tg-heading"><div><div class="tg-location">余白印刷室 <span>/</span> 進行デスク</div><h1>引き継ぎ帳<span class="tg-period">.</span></h1><button type="button" id="first-handoff" class="tg-primary tg-first" hidden></button></div><button id="create" class="tg-create"><b aria-hidden="true">＋</b> 書いて渡す</button></div>
 <div class="tg-workspace">
 <div class="tg-maincol"><div class="tg-tabs" role="group" aria-label="手帳の表示"><button data-tab="in" aria-pressed="true">受信箱 <span></span></button><button data-tab="out" aria-pressed="false">送信済み <span></span></button><button data-tab="done" aria-pressed="false">完了 <span></span></button></div>
 <section id="inbox" aria-label="引き継ぎの一覧"></section></div>
