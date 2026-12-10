@@ -131,18 +131,20 @@ function decide(action) {
   const identity = cardSeen ? '会員証の '+guest.id+' と会員情報が一致' : '伺ったお名前と '+guest.birth+' が一致';
   const observations = ['利用中・本日は未受付','07:18 に受付済み','休会中・本日は未受付'];
   const tips = [
-    '同じ読みの会員が2人います。会員証がないときは、もう一つの情報を聞くことで取り違えを防げます。',
-    'すでに受付時刻が記録されています。お客様には「7時18分に受付できています」と、その場で案内できます。',
-    '本人を確認できても、休会中は入館の登録を保留します。「利用再開について、担当者がご案内します」とお伝えできます。'
+    '生年月日を伺ったので、同じ「サトウ・ユウキ」さんが二人いても、目の前の方の記録を選べました。',
+    '本人の記録に残っていた「7時18分」を確認できました。「その時刻に受付できていますよ」とお伝えすれば、お客さまはもう一度会員証を出さずに済みます。',
+    '記録には「休会中」とありましたね。担当者に引き継いだので、お客さまは利用を再開する手続きを相談できます。'
   ];
   $('outcome').textContent = actions[action];
-  $('reflection').textContent = tips[sceneIndex];
+  const confirmation = cardSeen ? '会員証の番号で、ご本人の記録を選べました。' : 'お名前と生年月日で、ご本人の記録を選べました。';
+  $('reflection').textContent = sceneIndex === 0 ? tips[0] : confirmation + tips[sceneIndex];
   const review = [['照合した会員',guest.name],['本人確認の根拠',identity],['対応を決めた記録',observations[sceneIndex]]];
   if (attempts.has('procedure')) review.push(['今回の見直し','会員の状態と受付記録をもとに対応を変更']);
-  else if (openedOther) review.push(['今回の見直し','別の候補を開いたあと、本人の記録を選択']);
-  else if (attempts.has('identity')) review.push(['今回の見直し','来館者に追加で伺ってから本人を確認']);
+  if (openedOther) review.push(['今回の見直し','別の候補を開いたあと、本人の記録を選択']);
+  if (attempts.has('identity')) review.push(['今回の見直し','来館者に追加で伺ってから本人を確認']);
   fields($('reviewFields'),review);
   $('questions').hidden = true;
+  $('resume').hidden = true;
   $('next').textContent = sceneIndex === 2 ? '最初の場面へ' : '次の場面へ';
   showScreen('review');
 }
@@ -159,7 +161,7 @@ $('retry').onclick = () => start(sceneIndex);
 $('next').onclick = () => start((sceneIndex+1)%scenes.length);
 $('speak').onclick = () => {
   const available = document.querySelector('#questions button:enabled');
-  (available || $('opening')).focus();
+  (available || $('latestReply')).focus();
   $('resume').hidden = false;
 };
 $('resume').onclick = () => {

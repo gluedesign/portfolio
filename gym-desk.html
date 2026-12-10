@@ -5,41 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#18242b">
 <title>TAKE TWO｜体験例 · 会員制ジム「PACE CLUB」</title>
-<link rel="stylesheet" href="gym-desk.css?v=3">
-<link rel="stylesheet" href="studio.css?v=1"><style>
-.club-mast{min-height:62px;display:flex;justify-content:space-between;flex-wrap:wrap;padding:8px 0}
-.club-mast .scene-label{margin:0;background:transparent;color:var(--ink);border:0}
-.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);padding-top:0}
-.visitor{min-width:0;background:#eee9dc;border-radius:16px;overflow:hidden;padding-bottom:14px}
-.scene-banner{min-height:clamp(150px,17vw,255px);padding:17px 20px;border-radius:0}
-.scene-banner:after{background:linear-gradient(180deg,#10201994,transparent 45%)}
-.scene-banner .headline{display:flex;justify-content:space-between;gap:6px;color:#fff}
-.scene-banner h1,.scene-banner #arrival{font-size:.84rem;line-height:1.4;font-weight:700}
-.visitor-caption{position:relative;max-width:none;padding:0;margin:-20px 18% 0 16px}
-.visitor-label{display:inline-block;color:#394a3b;background:#fffdf6;border-radius:9px 9px 0 0;padding:4px 12px;font-size:12px;font-weight:700}
-.visitor-caption blockquote,.reply-face{background:#fffdf6;color:#1f3027;font-size:clamp(17px,1.45vw,22px);line-height:1.58;padding:9px 15px 12px;white-space:normal;margin:0;border-radius:0 14px 14px 4px;box-shadow:0 2px 0 #d8d4c7}
-.dialogue{padding:13px 16px 0}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#questions{display:flex;align-items:flex-end;flex-direction:column;gap:7px}
-#questions button,#questions button:last-child{display:block;position:relative;margin:0 5px 2px 0;width:fit-content;max-width:96%;min-height:44px;padding:9px 16px;border:1px solid #354d3b;border-radius:17px 17px 3px 17px;background:#35583e;color:white;font-weight:650;font-size:.93rem;box-shadow:0 3px 0 #1f3727;line-height:1.4;text-align:left;transition:transform .12s,box-shadow .12s}
-#questions button::after{content:"";position:absolute;bottom:1px;right:-6px;width:8px;height:9px;background:inherit;clip-path:polygon(0 0,100% 100%,0 80%)}
-#questions button:hover:not(:disabled){background:#42694b;transform:translateY(-1px)}
-#questions button:active:not(:disabled){transform:translateY(3px);box-shadow:none}
-#questions button:disabled{color:#546052;background:#e4e2d4;border-color:#bdc1af;box-shadow:none}
-#questions button:disabled::after{content:"";background:inherit}
-.reply-face{margin:0}.reply-face:empty{display:none}.visitor-caption:has(.reply-face:not(:empty)) #opening{display:none}
-.conversation-log{margin-top:12px;color:var(--muted);font-size:.85rem}.conversation-log summary{width:fit-content;cursor:pointer;padding:5px 0}
-.conversation-log:not(:has(.talk p)){display:none}.talk:not(:empty){margin:0}.terminal{border-radius:14px;overflow:hidden}
-@media(max-width:720px){.club-mast{min-height:46px}.club-mast .scene-label{gap:0;padding:0}.scene-banner{min-height:clamp(130px,38vw,210px);padding:12px 14px}.visitor-caption{margin-left:12px}.dialogue{padding:12px 12px 0}.workspace{padding-top:0}.club-mast select{min-height:44px}.visitor-caption blockquote{font-size:17px}}
-@media(prefers-reduced-motion:reduce){#questions button{transition:none}}
-</style></head>
+
+<link rel="stylesheet" href="studio.css?v=1">
+<link rel="stylesheet" href="gym-desk.css?v=6"></head>
 <body class="club-page"><header class="studio-bar"><div class="studio-inner"><a href="./index.html"><img class="studio-logo" src="forma-mini/glue-design-logo.svg" alt="glue design 体験サンプル一覧"></a><strong class="app-name" style="font-size:1.1rem;white-space:nowrap">TAKE TWO</strong><a class="studio-current" href="about-pace.html">アプリの解説</a></div></header>
 <main class="wrap">
-<div class="club-mast"><div class="club-brand" lang="en">PACE<span>/</span>CLUB</div><label class="scene-label"><span class="visually-hidden">練習する場面</span><select id="scene"><option value="0">開店直後の来館</option><option value="1">受付状況の問い合わせ</option><option value="2">久しぶりの来館</option></select></label></div>
+<header class="training-intro"><h1>店頭に立つ前の接客練習</h1><p>あなたは受付担当です。お客さまに声をかけ、返事と端末の記録を見比べて、どう対応するか決めてください。</p></header>
+<div class="club-mast"><div class="club-brand" lang="en">PACE<span>/</span>CLUB</div><label class="scene-label"><span>場面</span><select id="scene"><option value="0">開店直後の来館</option><option value="1">受付状況の問い合わせ</option><option value="2">久しぶりの来館</option></select></label></div>
 <section id="training" aria-label="受付練習"><div class="workspace">
 <aside class="visitor" aria-label="来館者との会話">
-<div class="scene-banner"><img class="scene-image" src="club-morning.webp" alt="ジムの受付カウンター" fetchpriority="high"><div class="headline"><h1>開店前の受付練習</h1><span id="arrival"></span></div></div>
-<div class="visitor-caption"><span class="visitor-label">来館者</span><blockquote id="opening" tabindex="-1"></blockquote><p id="latestReply" class="reply-face" role="status" aria-live="polite"></p></div>
-<div class="dialogue"><fieldset id="questions"><legend class="visually-hidden">来館者に声をかける</legend>
+<div class="scene-banner"><img class="scene-image" src="club-morning.webp" alt="ジムの受付カウンター" fetchpriority="high"><div class="headline"><strong>ジムの受付カウンター</strong><span id="arrival"></span></div></div>
+<div class="visitor-caption"><span class="visitor-label">来館者</span><blockquote id="opening" tabindex="-1"></blockquote><p id="latestReply" tabindex="-1" class="reply-face" role="status" aria-live="polite"></p></div>
+<div class="dialogue"><fieldset id="questions"><legend>どう声をかけますか？</legend>
 <button data-ask="name">お名前を伺えますか？</button><button data-ask="birth">生年月日を伺えますか？</button><button data-ask="card">会員証をお持ちですか？</button>
 </fieldset><button id="resume" class="mobile-link" hidden>受付端末を見る</button><details class="conversation-log"><summary>これまでの会話</summary><p id="firstLine"></p><div class="talk" id="talk"></div></details></div></aside>
 <section class="terminal" aria-label="練習用の受付端末">
@@ -52,11 +29,11 @@
 <dl class="fields" id="recordFields"></dl>
 <button id="speak" class="mobile-link">来館者に声をかける</button><fieldset class="decisions"><legend>受付での対応</legend><div><button data-action="admit" class="primary">入館を登録</button><button data-action="existing">受付済みと伝える</button><button data-action="staff">担当者に引き継ぐ</button></div></fieldset>
 <p class="notice" id="notice" role="status" hidden></p></section>
-<section id="review" class="surface" hidden><p class="eyebrow">対応の振り返り</p><h2 tabindex="-1" id="outcome"></h2><p id="reflection"></p><dl class="fields" id="reviewFields"></dl><div class="end-actions"><button class="primary" id="next">次の場面へ</button><button id="retry">同じ場面をもう一度</button></div></section>
+<section id="review" class="surface" hidden><p class="eyebrow">練習完了 · 対応の振り返り</p><h2 tabindex="-1" id="outcome"></h2><p id="reflection"></p><dl class="fields" id="reviewFields"></dl><div class="end-actions"><button class="primary" id="next">次の場面へ</button><button id="retry">同じ場面をもう一度</button></div><a class="workplace-link" href="about-pace.html#workplace">自分の職場で使うなら <span aria-hidden="true">→</span></a></section>
 <details class="guide"><summary>受付の手引き</summary><p>PACE CLUBでは、お名前と生年月日、または会員証の番号で本人を確認します。利用中の会員は当日の初回来館時に入館を登録します。当日の受付時刻があれば、その時刻をお伝えします。休会中の来館は担当者へ引き継いでください。</p></details>
 </section></div></section>
 </main><footer class="studio-foot"><img src="forma-mini/glue-design-logo.svg" alt="glue design"><span>架空のジムを題材にした研修サンプル</span></footer>
-<script src="gym-desk.js?v=4"></script>
+<script src="gym-desk.js?v=6"></script>
 <script>
 const conversation = document.getElementById('talk');
 const latestReply = document.getElementById('latestReply');
