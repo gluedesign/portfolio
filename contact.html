@@ -27,7 +27,7 @@
     <div id="sample-context" hidden>
       <label for="sample">参考にしたアプリ</label>
       <select id="sample" name="参考にしたアプリ" disabled>
-        <option value="">指定しない</option><option>ARIKA</option><option>TAKE TWO</option><option>PASS NOTE</option><option>手ざわり</option>
+        <option value="">指定しない</option><option>FOLIO</option><option>ARIKA</option><option>TAKE TWO</option><option>PASS NOTE</option><option>手ざわり</option>
       </select>
     </div>
     <p class="delivery">ご記入の内容は、FormSubmitを通じてglue designに届きます。お返事はメールでお送りします。</p>
@@ -36,13 +36,23 @@
   <a class="contact-back" href="guide.html">料金と納品内容を確認する</a>
 </main>
 <script>
-const samples = new Map([['arika','ARIKA'], ['take-two','TAKE TWO'], ['pass-note','PASS NOTE'], ['tezawari','手ざわり']]);
+const samples = new Map([['folio','FOLIO'], ['arika','ARIKA'], ['take-two','TAKE TWO'], ['pass-note','PASS NOTE'], ['tezawari','手ざわり']]);
 const sample = samples.get(new URLSearchParams(location.search).get('sample'));
 if (sample) {
   const field = document.getElementById('sample');
   field.value = sample;
   field.disabled = false;
   document.getElementById('sample-context').hidden = false;
+  const message = document.getElementById('message');
+  const defaultExample = message.placeholder;
+  const examples = new Map([
+    ['FOLIO', '例：お客さまが会場を選んだあと、予約が取れたかどうかも同じ画面で確認できるようにしたいです。']
+  ]);
+  function showExample() {
+    message.placeholder = examples.get(field.value) || defaultExample;
+  }
+  field.addEventListener('change', showExample);
+  showExample();
 }
 </script>
 </body>
