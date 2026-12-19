@@ -34,6 +34,13 @@ function read(){
 let jobs=read(), actor='mio', tab='in', draftId=null, noticeTimer, focusReturn=null;
 try{const saved=sessionStorage.getItem(key+'.actor');if(Object.hasOwn(people,saved))actor=saved;}catch{}
 const statusLabel={new:'受け取り待ち',active:'対応中',done:'完了'};
+function displayStatus(job){
+  if(job.status!=='done'||!hasProofs(job))return statusLabel[job.status];
+  if(job.proof==='A'||job.proof==='B')return '青は'+job.proof+'案に決定';
+  // Older handoffs only recorded the transfer in the history.
+  const forwarded=job.forwardedUndecided ?? job.history.at(-1)?.label.endsWith('に渡しました');
+  return forwarded?'青を決めずに引き継ぎ済み':'青の選択記録なし';
+}
 function art(kind){
   const [glyph,name]=artwork[kind]||artwork.blank;
   return '<div class="tg-art '+kind+'" aria-hidden="true"><div class="tg-sheetprint"><small>'+name+'</small><b>'+glyph+'</b></div></div>';
@@ -42,10 +49,10 @@ function list(group){
   return jobs.filter(j=>group==='done'?j.status==='done'&&(j.to===actor||j.from===actor):j.status!=='done'&&(group==='in'?j.to===actor:j.from===actor))
     .sort((a,b)=>group==='done'?b.history.at(-1).time.localeCompare(a.history.at(-1).time):(a.due||'9999').localeCompare(b.due||'9999'));
 }
-function meta(j){return '<div class="tg-meta"><span class="tg-state">'+statusLabel[j.status]+'</span><span>'+dueLabel(j.due)+'</span></div>';}
+function meta(j){return '<div class="tg-meta"><span class="tg-state">'+displayStatus(j)+'</span><span>'+dueLabel(j.due)+'</span></div>';}
 function route(j){return escapeText(personName(j.from))+' から '+escapeText(personName(j.to))+' へ';}
 function nextBlock(j){return '<div class="tg-next"><small>次にすること</small><p>'+escapeText(j.next)+'</p></div>';}
-function row(j){return '<button class="tg-row" data-job="'+j.id+'">'+art(j.art)+'<span><strong>'+escapeText(j.title)+'</strong><small>'+dueLabel(j.due)+' · '+personName(tab==='out'?j.to:j.from)+' · '+statusLabel[j.status]+'</small></span></button>';}
+function row(j){return '<button class="tg-row" data-job="'+j.id+'">'+art(j.art)+'<span><strong>'+escapeText(j.title)+'</strong><small>'+dueLabel(j.due)+' · '+personName(tab==='out'?j.to:j.from)+' · '+displayStatus(j)+'</small></span></button>';}
 function render(){
   $('person-name').textContent=personName(actor);$('avatar').textContent=personName(actor)[0];
   $('person-button').setAttribute('aria-label','担当を切り替える。現在は'+personName(actor));
@@ -78,18 +85,41 @@ function openSheet(markup){
 }
 function closeSheet(){if($('sheet').open)$('sheet').close();}
 function options(){return '<option value="" disabled selected>担当者を選ぶ</option>'+Object.keys(people).filter(id=>id!==actor).map(id=>'<option value="'+id+'">'+personName(id)+'（'+people[id][1]+'）</option>').join('');}
+function hasProofs(job){return job.id==='nagi-print'||job.withProofs===true;}
+function awaitingProof(job){return hasProofs(job)&&!job.proof;}
+function proofChoices(job){
+  if(!hasProofs(job)||job.status!=='active'||job.to!==actor)return '';
+  return '<section class="proofs"><h3>店頭に飾るなら、どちらの青？</h3><div>'+
+    ['A','B'].map((code,i)=>'<button type="button" data-op="proof" data-proof="'+code+'" aria-pressed="'+(job.proof===code)+'"><b aria-hidden="true">凪</b>'+code+'案 · '+(i?'深い青':'明るい青')+(job.proof===code?' ○ 選択中':'')+'</button>').join('')+
+    '</div><p>'+(job.proof?'もう一方を押すと選び直せます。完了すると、'+personName(job.from)+'さんも選んだ案を確認できます。':'どちらかを選ぶと完了できます。迷ったら、決めずに次の人に渡せます。')+'</p></section>';
+}
 function detail(id){
   const j=jobs.find(x=>x.id===id);if(!j){closeSheet();return;}
   let commands='';
   if(j.to===actor&&j.status==='new')commands='<button class="tg-primary" data-op="receive">受け取って担当する</button>';
-  if(j.to===actor&&j.status==='active')commands='<button class="tg-primary" data-op="finish">完了にする</button><button class="tg-secondary" data-op="forward">次の人に渡す</button>';
+  if(j.to===actor&&j.status==='active'){
+    if(!awaitingProof(j))commands='<button class="tg-primary" data-op="finish">完了にする</button>';
+    commands+='<button class="tg-secondary" data-op="forward">'+(awaitingProof(j)?'青を決めずに次の人に渡す':'次の人に渡す')+'</button>';
+  }
   if(j.from===actor&&j.status!=='done')commands='<button class="tg-secondary" data-op="visit">'+personName(j.to)+'の受信箱を見る</button>';
   const history=j.history.map(e=>'<li>'+escapeText(e.label)+'</li>').join('');
-  openSheet('<div data-current="'+id+'">'+meta(j)+'<h2 id="sheet-title">'+escapeText(j.title)+'</h2><p class="tg-from">'+route(j)+'</p>'+nextBlock(j)+'<h3>ここまでの経緯</h3><p>'+escapeText(j.note||'補足はありません。')+'</p><details><summary>引き継ぎの履歴（'+j.history.length+'）</summary><ol>'+history+'</ol></details><div class="tg-actions">'+commands+'</div></div>');
+  openSheet('<div data-current="'+id+'">'+meta(j)+'<h2 id="sheet-title">'+escapeText(j.title)+'</h2><p class="tg-from">'+route(j)+'</p>'+nextBlock(j)+'<h3>ここまでの経緯</h3><p>'+escapeText(j.note||'補足はありません。')+'</p>'+proofChoices(j)+'<details><summary>引き継ぎの履歴（'+j.history.length+'）</summary><ol>'+history+'</ol></details><div class="tg-actions">'+commands+'</div></div>');
 }
 function compose(id=null){
   draftId=id;const original=jobs.find(j=>j.id===id);
-  openSheet('<div class="tg-location">差出人 · '+personName(actor)+'</div><h2 id="sheet-title">'+(original?'次の人に渡す':'引き継ぎを書く')+'</h2><form id="handoff-form"><label>件名<input name="title" required maxlength="60" placeholder="例：展示ポスターの色校正" value="'+escapeText(original?.title||'')+'"></label><label>次にすること<input name="next" required maxlength="120" placeholder="例：青の濃さを2案から選ぶ"></label><label>ここまでの経緯 <small>（任意）</small><textarea name="note" maxlength="800" placeholder="済んだことや、資料の置き場所など">'+escapeText(original?.note||'')+'</textarea></label><label>渡す相手<select name="to" required>'+options()+'</select></label><label>期限 <small>（任意）</small><input name="due" type="datetime-local"></label><div class="tg-actions"><button class="tg-primary" type="submit">この内容で渡す</button></div></form>');
+  const proof=original?.proof;
+  openSheet('<div class="tg-location">差出人 · '+personName(actor)+'</div><h2 id="sheet-title">'+(original?'次の人に渡す':'引き継ぎを書く')+'</h2><form id="handoff-form"><label>件名<input name="title" required maxlength="60" placeholder="例：展示ポスターの色校正" value="'+escapeText(original?.title||'')+'"></label><label>次にすること<input name="next" required maxlength="120" placeholder="例：青の濃さを2案から選ぶ"></label><label>ここまでの経緯 <small>（任意）</small><textarea name="note" maxlength="800" placeholder="済んだことや、資料の置き場所など">'+escapeText(proof?proof+'案に決まりました。見本は作業台の左です。':original?.note||'')+'</textarea></label><label>渡す相手<select name="to" required>'+options()+'</select></label><label>期限 <small>（任意）</small><input name="due" type="datetime-local"></label><div class="tg-actions"><button class="tg-primary" type="submit">この内容で渡す</button></div></form>');
+  if(original&&awaitingProof(original)){
+    const fields=$('handoff-form').elements;
+    fields.next.value=original.next;
+    const pending='青を決めずに見本を2枚、引き継ぎました。';
+    if(!fields.note.value.startsWith(pending))fields.note.value=pending+fields.note.value;
+  }
+  if(proof){
+    const fields=$('handoff-form').elements;
+    fields.next.value=proof+'案で印刷に進んでよいか確認する';
+    if(actor!=='aki')fields.to.value='aki';
+  }
 }
 function choose(){
   openSheet('<h2 id="sheet-title">担当を切り替える</h2><p class="tg-helper">選んだ人の受信箱を開きます。</p>'+Object.entries(people).map(([id,[name,role]])=>'<button class="tg-person-choice" data-person="'+id+'"><span class="tg-avatar">'+name[0]+'</span>'+name+'<small>'+role+(id===actor?' · 選択中':'')+'</small></button>').join(''));
@@ -116,9 +146,17 @@ $('sheet-body').addEventListener('click',async e=>{
   const id=b.closest('[data-current]')?.dataset.current, item=jobs.find(j=>j.id===id);if(!item)return;
   if(op==='visit'){switchTo(item.to);return;}if(op==='forward'){compose(id);return;}
   const ok=await saveChange(rows=>{const j=rows.find(x=>x.id===id);if(!j||j.to!==actor)return false;
+    if(op==='proof'&&hasProofs(j)&&j.status==='active'&&['A','B'].includes(b.dataset.proof)){
+      j.proof=b.dataset.proof;return true;
+    }
     if(op==='receive'&&j.status==='new'){setJobStatus(j,'active',personName(actor)+'が受け取りました');return true;}
-    if(op==='finish'&&j.status==='active'){setJobStatus(j,'done',personName(actor)+'が対応を完了しました');return true;}return false;});
+    if(op==='finish'&&j.status==='active'&&!awaitingProof(j)){setJobStatus(j,'done',personName(actor)+'が対応を完了しました');return true;}return false;});
   if(!ok){closeSheet();notify('最新の状態に更新しました');return;}
+  if(op==='proof'){
+    detail(id);
+    $('sheet-body').querySelector('[data-proof][aria-pressed=true]')?.focus();
+    return;
+  }
   if(op==='receive'){detail(id);feedback('受け取りました');}else{closeSheet();feedback('完了に移しました');}
 });
 $('sheet-body').addEventListener('submit',async e=>{
@@ -130,8 +168,12 @@ $('sheet-body').addEventListener('submit',async e=>{
     const prior=parent?rows.find(j=>j.id===parent):null;if(parent&&(!prior||prior.status!=='active'||prior.to!==actor))return false;
     const label=personName(actor)+'が'+personName(to)+'に渡しました';
     const history=prior?[...prior.history]:[];
-    if(prior){const record={label:'前の工程：'+prior.next,time:stamp()};history.push(record);setJobStatus(prior,'done',label);}
-    rows.push({id,title:data.get('title').trim(),next:data.get('next').trim(),note:data.get('note').trim(),from:actor,to,art:prior?.art||'blank',status:'new',due:data.get('due'),history:[...history,{label,time:stamp()}]});return true;});
+    if(prior){
+      history.push({label:'前の工程：'+prior.next,time:stamp()});
+      if(awaitingProof(prior))prior.forwardedUndecided=true;
+      setJobStatus(prior,'done',label);
+    }
+    rows.push({id,title:data.get('title').trim(),next:data.get('next').trim(),note:data.get('note').trim(),from:actor,to,art:prior?.art||'blank',withProofs:!!prior&&awaitingProof(prior),status:'new',due:data.get('due'),history:[...history,{label,time:stamp()}]});return true;});
   if(!ok){closeSheet();notify('最新の状態に更新しました');return;}
   tab='out';render();detail(id);feedback(personName(to)+'に渡しました');
 });
