@@ -43,7 +43,30 @@
 <script>
 const samples = new Map([['folio','FOLIO'], ['arika','ARIKA'], ['take-two','TAKE TWO'], ['pass-note','PASS NOTE'], ['tezawari','手ざわり']]);
 const sample = samples.get(new URLSearchParams(location.search).get('sample'));
-if (sample) {
+if (new URLSearchParams(location.search).get('service') === 'website') {
+  document.title = 'ホームページ制作のご相談｜glue design';
+  document.querySelector('h1').textContent = 'ホームページ制作のご相談';
+  document.querySelector('h1').style.textWrap = 'balance';
+  document.querySelector('.contact-lead').textContent = 'どんなお店で、お客さまに何を伝えたいですか。わかる範囲でお聞かせください。';
+  document.querySelector('[name="_subject"]').value = '【glue design】ホームページ制作の見積もり相談';
+  document.getElementById('message').placeholder = '例：小さな花屋です。花束をいつまでに予約すればよいか、予算ごとの写真と一緒に載せたいです。';
+  const pricing = document.querySelector('.contact-back');
+  pricing.href = 'shops/index.html#price';
+  pricing.target = '_blank';
+  pricing.rel = 'noopener';
+  pricing.textContent = 'ホームページ制作の料金を確認する（別タブ）';
+  const navPrice = document.querySelector('.business-nav a[href="guide.html"]');
+  navPrice.href = pricing.href;
+  navPrice.target = pricing.target;
+  navPrice.rel = pricing.rel;
+  navPrice.textContent = '制作料金 ↗';
+  const email = document.createElement('a');
+  email.href = 'mailto:gluedesignstudio@gmail.com?subject=' + encodeURIComponent('ホームページ制作の見積もり相談');
+  email.textContent = 'メールで直接相談する';
+  const alternative = document.createElement('p');
+  alternative.append(email);
+  pricing.before(alternative);
+} else if (sample) {
   const field = document.getElementById('sample');
   field.value = sample;
   field.disabled = false;
