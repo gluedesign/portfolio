@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="studio-info.css">
   <link rel="stylesheet" href="contact.css">
   <title>制作のご相談｜glue design</title>
+<style>@media(max-width:400px){.info-bar>div,.info-bar .business-nav{flex-wrap:wrap}.info-bar>div{gap:.4rem}}</style>
 </head>
 <body class="studio-info">
 <header class="info-bar"><div>
@@ -34,6 +35,10 @@
     <button type="submit">相談を送る</button>
   </form>
   <a class="contact-back" href="guide.html">料金と納品内容を確認する</a>
+<dialog id="fee-dialog" aria-label="料金・納品" style="width:min(56rem,94vw);padding:.6rem">
+  <button type="button" autofocus>相談に戻る</button>
+  <iframe title="料金・納品" style="width:100%;height:70vh;border:0"></iframe>
+</dialog>
 </main>
 <script>
 const samples = new Map([['folio','FOLIO'], ['arika','ARIKA'], ['take-two','TAKE TWO'], ['pass-note','PASS NOTE'], ['tezawari','手ざわり']]);
@@ -55,5 +60,5 @@ if (sample) {
   showExample();
 }
 </script>
-</body>
+<script src="contact-guide.js"></script></body>
 </html>
