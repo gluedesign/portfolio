@@ -51,7 +51,7 @@
 </div>
 <div class="note">
 <label hidden>受け取り日 <select id="when"></select></label>
-<p id="limit"></p>
+<p id="limit" role="status"></p>
 <h3>LINEで伝える文面例</h3>
 <p id="message" aria-live="polite">○月○日の15時にフィナンシェを3個、取り置きできますか。名前は○○です。</p>
 <small>架空のお店です。予約や送信はできません。</small>
@@ -88,6 +88,7 @@
 <script>
 const $=s=>document.querySelector(s), days=[4,5,6], fmt=d=>(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日（'+'日月火水木金土'[d.getUTCDay()]+'）';
 const when=$('#when'), items=[...document.querySelectorAll('.item')];
+let expired="";
 function dates(){
  const now=new Date(Date.now()+32400000), d=new Date(now), prev=when.value;
  if(d.getUTCHours()>=17)d.setUTCDate(d.getUTCDate()+1);
@@ -103,7 +104,11 @@ function dates(){
   if(days.includes(d.getUTCDay())&&now<cutoff)when.add(new Option(fmt(d),String(+d.setUTCHours(0,0,0,0))));
   d.setUTCDate(d.getUTCDate()+1);
  }
- if([...when.options].some(o=>o.value===prev))when.value=prev;
+ if(prev && ![...when.options].some(o=>o.value===prev))expired=fmt(new Date(+prev));
+ if(expired){
+  const prompt=new Option('受け取り日を選び直す','');
+  prompt.disabled=true;when.prepend(prompt);when.value='';
+ }else if(prev)when.value=prev;
  when.parentNode.hidden=false;
  render();
 }
@@ -115,6 +120,11 @@ function render(){
   total+=n*parseInt(el.querySelector('b').textContent);count+=n;
  }
  $('#total').textContent=count?count+'個　'+total.toLocaleString('ja-JP')+'円　お取り置きへ ↓':'お取り置きについて ↓';
+ if(!when.value){
+  $('#limit').textContent=expired+'の取り置き受付は終了しました。';
+  $('#message').textContent='別の日に取り置きを希望する場合は、受け取り日を選んでください。';
+  return;
+ }
  $('#limit').textContent='ご連絡は'+fmt(new Date(Number(when.value)-86400000))+' 18時まで';
  $('#message').textContent=count?fmt(new Date(+when.value))+'の○時に、'+order.join('、')+'、取り置きできますか。名前は○○です。':'お品書きで個数を選ぶと、ここに受け取り日とお菓子の名前を入れた文面ができます。';
 }
@@ -125,14 +135,18 @@ items.forEach(el=>{
  const btn=n=>{
  const b=document.createElement('button');b.textContent=n<0?'−':'＋';
  b.setAttribute('aria-label',name+(n<0?'を減らす':'を増やす'));
- b.onclick=()=>{out.value=Math.max(0,Math.min(99,Number(out.value)+n));render()};
+ b.onclick=()=>{out.value=Math.max(0,Math.min(99,Number(out.value)+n));dates()};
  return b;
  };
  row.append(btn(-1),out,btn(1));el.append(row);
 });
-when.onchange=render;dates();
+when.onchange=()=>{expired="";dates()};dates();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)dates()});
-setInterval(dates,60000);
+window.addEventListener('pageshow', dates);
+function scheduleMinute(){
+ setTimeout(()=>{dates();scheduleMinute()},60000-Date.now()%60000);
+}
+scheduleMinute();
 </script>
 </body></html>
 
